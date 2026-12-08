@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Prompt Workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#workbench">Agent Prompt Workbench</a>
+  <div class="topbar-end">
+    <span class="status" id="status" role="status">Checking backend…</span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+  </div>
+</header>
+
+<main class="workbench" id="workbench">
+
+  <form class="pane spec" id="spec" novalidate>
+    <h2>Prompt Spec</h2>
+
+    <div class="field">
+      <label for="task">Task / Goal</label>
+      <textarea id="task" rows="4" placeholder="Describe what you want the prompt to achieve..."></textarea>
+    </div>
+
+    <fieldset class="field">
+      <legend>Reasoning pattern</legend>
+      <div class="pattern-list" id="patternList"></div>
+    </fieldset>
+
+    <div class="field">
+      <label for="toolsInput">Tools (optional)</label>
+      <div class="chips" id="toolsBox"><input id="toolsInput" placeholder="Type a tool name, press Enter"></div>
+    </div>
+
+    <div class="field">
+      <label for="consInput">Constraints (optional)</label>
+      <div class="chips" id="consBox"><input id="consInput" placeholder="Type a constraint, press Enter"></div>
+    </div>
+
+    <fieldset class="field">
+      <legend>Risk level</legend>
+      <div class="segmented" data-name="risk">
+        <label><input type="radio" name="risk" value="low"><span>Low</span></label>
+        <label><input type="radio" name="risk" value="medium" checked><span>Medium</span></label>
+        <label><input type="radio" name="risk" value="high"><span>High</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>Autonomy</legend>
+      <div class="segmented" data-name="autonomy">
+        <label><input type="radio" name="autonomy" value="human_in_loop"><span>Ask first</span></label>
+        <label><input type="radio" name="autonomy" value="semi" checked><span>Balanced</span></label>
+        <label><input type="radio" name="autonomy" value="full"><span>Independent</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="format">Answer format</label>
+      <select id="format">
+        <option value="markdown">Markdown</option>
+        <option value="JSON">JSON</option>
+        <option value="plain text">Plain text</option>
+        <option value="table">Table</option>
+      </select>
+    </div>
+
+    <p class="form-error" id="formError" role="alert"></p>
+    <button class="primary" id="genBtn" type="submit">Generate prompt</button>
+  </form>
+
+  <section class="pane result" aria-labelledby="resultTitle">
+    <div class="result-head">
+      <h2 id="resultTitle">Generated prompt</h2>
+      <div class="actions">
+        <button type="button" class="ghost" id="copyBtn" disabled>Copy</button>
+        <button type="button" class="ghost" id="dlBtn" disabled>Download .md</button>
+      </div>
+    </div>
+    <p class="meta" id="meta" aria-live="polite"></p>
+    <div class="prompt" id="promptOut" tabindex="0">
+      <p class="empty">Describe your task on the left and click <strong>Generate prompt</strong>.</p>
+    </div>
+
+    <form class="refine" id="refineForm">
+      <label for="feedback">Refine prompt</label>
+      <div class="refine-row">
+        <input id="feedback" placeholder="e.g. Make it more concise or add camera settings" disabled>
+        <button type="submit" class="ghost" id="refineBtn" disabled>Apply change</button>
+      </div>
+    </form>
+  </section>
+
+  <aside class="pane rail" aria-label="Quality and history">
+    <h2>Quality</h2>
+    <div class="score">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="track" cx="50" cy="50" r="42"/>
+        <circle class="arc" id="arc" cx="50" cy="50" r="42"/>
+      </svg>
+      <div class="score-num"><strong id="scoreNum">–</strong><span>out of 100</span></div>
+    </div>
+    <p class="score-note" id="scoreNote">Scores appear after you generate a prompt.</p>
+    <ul class="checks" id="checks"></ul>
+    <ul class="notes" id="notes"></ul>
+
+    <h2 class="history-title">Recent prompts</h2>
+    <ul class="history" id="history"><li class="empty">No prompts saved yet.</li></ul>
+  </aside>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
